@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEA 521: Educational Leadership - Interactive Syllabus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: white;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Navigation Sidebar */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #000000 100%);
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 15px;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-bottom: 5px;
+        }
+
+        .nav-menu a {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 30px;
+            background-color: white;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(30,58,138,0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .course-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #1e3a8a;
+        }
+
+        .info-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            color: #1e3a8a;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #1e3a8a;
+            padding-bottom: 10px;
+        }
+
+        .assignment-grid {
+            display: grid;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .assignment-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .assignment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(30,58,138,0.15);
+        }
+
+        .assignment-title {
+            color: #1e3a8a;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .assignment-weight {
+            background: #1e3a8a;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .grading-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .grading-table th {
+            background: #1e3a8a;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .grading-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .grading-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .outcomes-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .outcomes-list li {
+            background: #f8fafc;
+            margin: 10px 0;
+            padding: 15px;
+            border-left: 4px solid #1e3a8a;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .option-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .option-card:hover {
+            border-color: #1e3a8a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30,58,138,0.15);
+        }
+
+        .option-number {
+            background: #1e3a8a;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .expandable {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .expandable::before {
+            content: "▼ ";
+            transition: transform 0.3s ease;
+        }
+
+        .expandable.collapsed::before {
+            content: "▶ ";
+        }
+
+        .collapsible-content {
+            margin-top: 15px;
+            transition: max-height 0.3s ease;
+        }
+
+        .collapsible-content.hidden {
+            display: none;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fef3c7, #fbbf24);
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+        }
+
+        .progress-indicator {
+            position: fixed;
+            top: 0;
+            left: 280px;
+            right: 0;
+            height: 4px;
+            background: #e2e8f0;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .mobile-menu-btn {
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                background: #1e3a8a;
+                color: white;
+                border: none;
+                padding: 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                z-index: 1001;
+            }
+
+            .progress-indicator {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-indicator">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="container">
+        <nav class="sidebar" id="sidebar">
+            <h2>Course Navigation</h2>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link active" data-section="overview">Course Overview</a></li>
+                <li><a href="#description" class="nav-link" data-section="description">Description</a></li>
+                <li><a href="#outcomes" class="nav-link" data-section="outcomes">Learning Outcomes</a></li>
+                <li><a href="#concepts" class="nav-link" data-section="concepts">Core Concepts</a></li>
+                <li><a href="#assignments" class="nav-link" data-section="assignments">Assignments</a></li>
+                <li><a href="#participation" class="nav-link" data-section="participation">Participation</a></li>
+                <li><a href="#presentation" class="nav-link" data-section="presentation">Options Assignment</a></li>
+                <li><a href="#self-assessment" class="nav-link" data-section="self-assessment">Self-Assessment</a></li>
+                <li><a href="#performance-task" class="nav-link" data-section="performance-task">Performance Task</a></li>
+                <li><a href="#grading" class="nav-link" data-section="grading">Grading Scale</a></li>
+                <li><a href="#policies" class="nav-link" data-section="policies">Course Policies</a></li>
+                <li><a href="#university" class="nav-link" data-section="university">University Policies</a></li>
+                <li><a href="#support" class="nav-link" data-section="support">Support Services</a></li>
+            </ul>
+        </nav>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" style="display: none;">☰</button>
+
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section class="content-section active" id="overview">
+                <div class="header">
+                    <h1>EEA 521: Educational Leadership</h1>
+                    <p>School of Education and Leadership • 3 Credits • Effective Date: 10/1/2023</p>
+                </div>
+
+                <div class="course-info">
+                    <div class="info-card">
+                        <h3>Prerequisites</h3>
+                        <p>Access to the Internet is required. All written assignments must be in Microsoft-Word-compatible formats.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Faculty Information</h3>
+                        <p>Professional experience and contact information for instructors is found under Faculty Information in the online course menu.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Resources</h3>
+                        <p>See the library's APA Style Guide tutorial and course Reading List for required resources.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Course Description -->
+            <section class="content-section" id="description">
+                <h2 class="section-title">Course Description</h2>
+                <div class="info-card">
+                    <p>This course develops the candidate's capacity for leadership in an educational/school setting. The course is a survey of such topics as positive impact on student learning; moral, resilient, servant, shared, and/or transformational leadership; diversity in schools; and the role of schools in modern society. The candidate self-assesses relative to the certification standards, analyzes performance of a focus school, and recommends improvements.</p>
+                </div>
+            </section>
+
+            <!-- Learning Outcomes -->
+            <section class="content-section" id="outcomes">
+                <h2 class="section-title">Course Outcomes</h2>
+                <p>This course will prepare students to:</p>
+                <ul class="outcomes-list">
+                    <li>Reflect upon and clarify values, beliefs, dispositions, experiences, capacities, and personal WHY essential for successful educational leadership.</li>
+                    <li>Familiarize and self-assess on the standards relevant to the certification(s) that the candidate seeks.</li>
+                    <li>Articulate capacities of the candidate's certification role in school visioning and improvement planning processes based on equity and data (Common Performance Task 1).</li>
+                </ul>
+            </section>
+
+            <!-- Core Concepts -->
+            <section class="content-section" id="concepts">
+                <h2 class="section-title">Core Concepts, Knowledge, and Skills</h2>
+                <div class="assignment-grid">
+                    <div class="assignment-card">
+                        <h3>Leadership Foundations</h3>
+                        <ul>
+                            <li>Values, beliefs, WHY</li>
+                            <li>Servant leadership</li>
+                            <li>Transformational and resilient leadership</li>
+                        </ul>
+                    </div>
+                    <div class="assignment-card">
+                        <h3>School Vision & Culture</h3>
+                        <ul>
+                            <li>Mission and Vision</li>
+                            <li>Supportive, culturally responsive, and inclusive school culture</li>
+                            <li>Student and adult learning and well-being</li>
+                        </ul>
+                    </div>
+                    <div class="assignment-card">
+                        <h3>Data & Improvement</h3>
+                        <ul>
+                            <li>Technology and data-informed decision making</li>
+                            <li>School improvement planning</li>
+                            <li>Collaborative improvement processes</li>
+                        </ul>
+                    </div>
+                    <div class="assignment-card">
+                        <h3>Community & Professional Growth</h3>
+                        <ul>
+                            <li>School and community needs and engagement</li>
+                            <li>Professional learning communities (PLCs)</li>
+                            <li>Professional associations</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Assignments Overview -->
+            <section class="content-section" id="assignments">
+                <h2 class="section-title">Assignment Overview</h2>
+                <div class="assignment-grid">
+                    <div class="assignment-card">
+                        <div class="assignment-title">Participation</div>
+                        <div class="assignment-weight">20% of Final Grade</div>
+                        <p>Interactive learning and meaningful synthesis through synchronous and asynchronous activities.</p>
+                    </div>
+                    <div class="assignment-card">
+                        <div class="assignment-title">Options Assignment Presentation</div>
+                        <div class="assignment-weight">20% of Final Grade</div>
+                        <p>7-10 minute multimedia presentation on leadership topics with four different options to choose from.</p>
+                    </div>
+                    <div class="assignment-card">
+                        <div class="assignment-title">Leadership Standards Self-Assessment</div>
+                        <div class="assignment-weight">30% of Final Grade</div>
+                        <p>Professional inventory, assessment, and reflection on leadership experiences and growth planning.</p>
+                    </div>
+                    <div class="assignment-card">
+                        <div class="assignment-title">NELP Common Performance Task 1</div>
+                        <div class="assignment-weight">30% of Final Grade</div>
+                        <p>School Vision and Improvement Plan based on equity and data analysis.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Participation Details -->
+            <section class="content-section" id="participation">
+                <h2 class="section-title">Participation (20% of Final Grade)</h2>
+                <div class="info-card">
+                    <p>Participation fosters interactive learning and meaningful synthesis of course content considering multiple perspectives and contexts. Candidates engage with faculty and classmates in a mix of synchronous and asynchronous activities.</p>
+                    
+                    <h3 class="expandable" onclick="toggleContent(this)">Online Course Requirements</h3>
+                    <div class="collapsible-content">
+                        <ul>
+                            <li><strong>Discussion Forums:</strong> Respond to prompts by Thursday, reply to two classmates by Sunday</li>
+                            <li><strong>Zoom Classes:</strong> Attendance required for full credit (75% for recorded viewing with follow-up)</li>
+                            <li><strong>Zoom Sessions:</strong> Optional additional sessions on topics of interest</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <table class="grading-table">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Percentage</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Engagement</td>
+                            <td>35%</td>
+                            <td>Active participation in all activities</td>
+                        </tr>
+                        <tr>
+                            <td>Contribution</td>
+                            <td>35%</td>
+                            <td>Quality and meaningfulness of contributions</td>
+                        </tr>
+                        <tr>
+                            <td>Communication</td>
+                            <td>30%</td>
+                            <td>Professional and effective communication</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Options Assignment -->
+            <section class="content-section" id="presentation">
+                <h2 class="section-title">Visionary and Transformational Leadership: Options Assignment (20%)</h2>
+                <p>Choose from one of four options and make a multimedia presentation to the class (7-10 minutes):</p>
+                
+                <div class="options-container">
+                    <div class="option-card">
+                        <div class="option-number">1</div>
+                        <h3>Leadership and Courage Book Review</h3>
+                        <p>Select and read a book on courage and leadership focusing on risk-taking as moral leadership. Include leader's story, setting, cultural events, and analysis of courage and values.</p>
+                    </div>
+                    <div class="option-card">
+                        <div class="option-number">2</div>
+                        <h3>Unheard Voices Examination</h3>
+                        <p>Identify and examine "unheard voices" in your school. Include methodology, concerns, reflections, and a specific plan for giving them voice.</p>
+                    </div>
+                    <div class="option-card">
+                        <div class="option-number">3</div>
+                        <h3>Gender Equity Issues</h3>
+                        <p>Examine how male and female students have unique characteristics and needs. Review current literature and develop insights for addressing gender-specific needs.</p>
+                    </div>
+                    <div class="option-card">
+                        <div class="option-number">4</div>
+                        <h3>Transformational Leadership Book Review</h3>
+                        <p>Select a book by/about a leader with exceptional organizational impact. Describe skills, strategies, rationale, and applications to school leadership.</p>
+                    </div>
+                </div>
+
+                <table class="grading-table">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Content</td>
+                            <td>50%</td>
+                        </tr>
+                        <tr>
+                            <td>Presentation</td>
+                            <td>50%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Self-Assessment -->
+            <section class="content-section" id="self-assessment">
+                <h2 class="section-title">EEA 521 Leadership Standards Self-Assessment (30%)</h2>
+                <div class="info-card">
+                    <p>Candidates inventory, assess, and reflect upon their professional activities, leadership experiences, knowledge, skills, and cultural competence relative to professional standards and Washington state residency certification requirements.</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Important:</strong> This assignment is the first of several intentional opportunities to build capacity for leadership development and track growth throughout the program. Upload to your certification ePortfolio.
+                    </div>
+                </div>
+
+                <table class="grading-table">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Percentage</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Inventory</td>
+                            <td>30%</td>
+                            <td>Professional activities and leadership experiences</td>
+                        </tr>
+                        <tr>
+                            <td>Assessment</td>
+                            <td>20%</td>
+                            <td>Evaluation against certification standards</td>
+                        </tr>
+                        <tr>
+                            <td>Reflection</td>
+                            <td>30%</td>
+                            <td>Critical analysis of strengths and growth areas</td>
+                        </tr>
+                        <tr>
+                            <td>Goals and Actions</td>
+                            <td>20%</td>
+                            <td>Future goals and action plans</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Performance Task -->
+            <section class="content-section" id="performance-task">
+                <h2 class="section-title">NELP Common Performance Task 1: School Vision and Improvement Plan (30%)</h2>
+                <div class="info-card">
+                    <p>The purpose of this assignment is to provide evidence of your actual leadership or capacity to lead relative to authentic, complex tasks that school leaders perform.</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Critical Requirement:</strong> Candidates must pass this assignment with a 3.0 or higher grade prior to inclusion in the certification portfolio.
+                    </div>
+                </div>
+
+                <h3 class="expandable" onclick="toggleContent(this)">Key Assignment Components</h3>
+                <div class="collapsible-content">
+                    <ul>
+                        <li>Identify gaps in student learning and determine student subgroups with greatest need</li>
+                        <li>Select an equity-driven priority area as your focus</li>
+                        <li>Analyze existing programs and services designed to support students</li>
+                        <li>Review teacher practice data and student services alignment</li>
+                        <li>Research 3-5 evidence-based practices</li>
+                        <li>Develop theory of action for improving equitable outcomes</li>
+                        <li>Set goals for student learning and teacher practice</li>
+                        <li>Create improvement plan based on research</li>
+                        <li>Design evaluation plan including stakeholder voices</li>
+                        <li>Develop inquiry cycle timeline with designated school team</li>
+                    </ul>
+                </div>
+
+                <h3>Aligned NELP Standards</h3>
+                <div class="assignment-grid">
+                    <div class="assignment-card">
+                        <h4>Primary Standards</h4>
+                        <ul>
+                            <li>1.1, 1.2 - Mission, Vision, and Improvement</li>
+                            <li>6.1, 6.2 - Operations and Management</li>
+                        </ul>
+                    </div>
+                    <div class="assignment-card">
+                        <h4>Secondary Standards</h4>
+                        <ul>
+                            <li>3.1, 3.2, 3.3 - Equity and Inclusiveness</li>
+                            <li>4.3, 4.4, 5.3 - Learning and Instruction</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <table class="grading-table">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Percentage</th>
+                            <th>NELP Standard</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>School Mission and Vision</td>
+                            <td>20%</td>
+                            <td>1.1</td>
+                        </tr>
+                        <tr>
+                            <td>Improvement Processes</td>
+                            <td>20%</td>
+                            <td>1.2</td>
+                        </tr>
+                        <tr>
+                            <td>Student Learning Needs</td>
+                            <td>20%</td>
+                            <td>6.1</td>
+                        </tr>
+                        <tr>
+                            <td>Data-informed and Equitable Resourcing Plan</td>
+                            <td>20%</td>
+                            <td>6.2</td>
+                        </tr>
+                        <tr>
+                            <td>Communication</td>
+                            <td>20%</td>
+                            <td>All Standards</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Grading Scale -->
+            <section class="content-section" id="grading">
+                <h2 class="section-title">Grading Scale</h2>
+                <p>The grades earned for the course will be calculated using City University of Seattle's decimal grading system.</p>
+
+                <table class="grading-table">
+                    <thead>
+                        <tr>
+                            <th>Performance Level</th>
+                            <th>Overall Score</th>
+                            <th>Value Range</th>
+                            <th>Decimal Range</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Exceeds Standard</td>
+                            <td>92</td>
+                            <td>100-92</td>
+                            <td>4.0-3.7</td>
+                        </tr>
+                        <tr>
+                            <td>At Standard</td>
+                            <td>85</td>
+                            <td>91-85</td>
+                            <td>3.6-3.0</td>
+                        </tr>
+                        <tr>
+                            <td>Approaching Standard</td>
+                            <td>75</td>
+                            <td>84-75</td>
+                            <td>2.9-2.0</td>
+                        </tr>
+                        <tr>
+                            <td>Below Standard</td>
+                            <td>0</td>
+                            <td>74-0</td>
+                            <td>1.9-0.0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Course Policies -->
+            <section class="content-section" id="policies">
+                <h2 class="section-title">Course Policies</h2>
+                
+                <div class="assignment-grid">
+                    <div class="assignment-card">
+                        <h3>Late Assignments</h3>
+                        <p>On-time completion is expected. Contact instructor in advance for circumstances beyond reasonable control. Late assignments without prior communication are subject to 10% deduction.</p>
+                    </div>
+                    <div class="assignment-card">
+                        <h3>Professional Writing</h3>
+                        <p>Follow APA style guide for written work. Use Standard English conventions with logical organization. Word process and proofread all work. Consider having assignments reviewed by competent writers.</p>
+                    </div>
+                    <div class="assignment-card">
+                        <h3>End of Course Evaluation</h3>
+                        <p>Complete the 22-item survey for continuous improvement. Access through Blackboard popup or Student Portal. Your feedback informs course and program development.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- University Policies -->
+            <section class="content-section" id="university">
+                <h2 class="section-title">University Policies</h2>
+                
+                <h3 class="expandable" onclick="toggleContent(this)">Antidiscrimination Policy</h3>
+                <div class="collapsible-content">
+                    <p>City University of Seattle values equity, diversity, and inclusion. The University will not tolerate discrimination based on race, color, ethnicity, sexual orientation, gender identification, socioeconomic status, or religious values. Report discrimination to your instructor, Provost, or VP of Student Affairs.</p>
+                </div>
+
+                <h3 class="expandable" onclick="toggleContent(this)">Non-Discrimination & Sexual Harassment</h3>
+                <div class="collapsible-content">
+                    <p>The University is committed to ensuring education environments are bounded by mutual respect and safety, free from discriminatory practices. Title IX compliance ensures programs don't discriminate based on sex/gender. Contact the Title IX Coordinator for concerns.</p>
+                </div>
+
+                <h3 class="expandable" onclick="toggleContent(this)">Religious Accommodations</h3>
+                <div class="collapsible-content">
+                    <p>Accommodations available for absences due to faith, conscience, or organized religious activities. Request accommodations by the 20% mark of the course using the Religious Accommodations Request Form.</p>
+                </div>
+
+                <h3 class="expandable" onclick="toggleContent(this)">Academic Integrity</h3>
+                <div class="collapsible-content">
+                    <p>Academic integrity requires scholarly activity free from fraud, deception, and unauthorized collaboration. Students must understand and adhere to CityU's academic integrity policy standards.</p>
